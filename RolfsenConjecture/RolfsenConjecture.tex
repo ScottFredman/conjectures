@@ -1,0 +1,1910 @@
+% Compile with latexmk -pdf RolfsenConjecture.tex (TeX Live).
+% The diagrams and bibliography are included. No external artwork is needed.
+\documentclass[11pt,twoside,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.69in,centering,
+            headheight=15pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage[final]{microtype}
+\usepackage{booktabs,array,enumitem,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period,margin=12pt]{caption}
+\usepackage{needspace}
+\definecolor{ink}{HTML}{173F60}
+\definecolor{accent}{HTML}{A44824}
+\definecolor{faint}{HTML}{B8C4C9}
+\usepackage[pdfencoding=auto,psdextra,bookmarksnumbered=true,
+ colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Path components of the space of topological knots},
+ pdfsubject={Isotopy through embeddings of the circle in the three-sphere},
+ pdfkeywords={topological knots, wild knots, isotopy, path components, 2-adic cohomology}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\parindent}{1.28em}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\setlist{topsep=4pt,itemsep=2.5pt,parsep=0pt,leftmargin=*}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.3em}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\enspace #1}{}}
+\fancyhead[CE]{\small\scshape Path components of the space of topological knots}
+\fancyhead[CO]{\small\scshape\nouppercase{\leftmark}}
+\fancyhead[LE,RO]{\small\thepage}
+\setcounter{tocdepth}{2}
+\bookmarksetup{open,openlevel=1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q_2}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\tube}{\mathcal V}
+\newcommand{\drum}[1]{\overline{V}_{#1}}
+\newcommand{\rk}{\mathsf r}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\bd}{\partial}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lvert#1\rvert_2}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\emb}{\operatorname{Emb}}
+\newcommand{\turn}{\operatorname{turn}}
+\newcommand{\ph}{\operatorname{ph}}
+\newcommand{\car}{\operatorname{car}}
+\newcommand{\readL}[2]{\langle #1,#2\rangle}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{#1}}
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\newcommand{\propref}[1]{Proposition~\ref{#1}}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Path components of the space of topological knots}{title}
+\begin{center}
+{\LARGE\bfseries Path components of the space\\[3pt]of topological knots\par}
+\vspace{10pt}
+{\small\scshape Preprint\enspace\textperiodcentered\enspace December 2026\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+\noindent
+The space of topological embeddings of the circle in the three-sphere has
+exactly continuum many path components, even when the image of a prescribed
+point is fixed. We construct a family of knots by inserting periodic
+winding-one patterns in nested solid tori. Each insertion contributes a
+degree-one class with coefficients in $\Q$. The longitudinal multiplier
+varies with the depth of the construction. We prove that any isotopy
+through embeddings compares all these ranks with a single finite additive
+loss. The proof uses a linking cocycle on the complement of the trace and
+a prism argument for bounded cochains near the diagonal. It requires no
+extension of the isotopy to the ambient sphere.
+\end{abstract}
+
+\section{Knots and paths of embeddings}\label{sec:intro}
+
+A knot will mean a topological embedding $S^1\to S^3$. An isotopy is a
+continuous map $I\times S^1\to S^3$, where $I=[0,1]$, whose time slices
+are knots. This distinction from ambient isotopy matters even for
+polygonal knots. A local knot can shrink to a point along such a path.
+In fact all polygonal knots are isotopic in this sense.
+Rolfsen asked whether the same holds for arbitrary, possibly wild,
+knots~\cite[p.~983, question~(2)]{Rolfsen}.
+
+Give $\emb(S^1,S^3)$ the subspace topology from the compact-open
+mapping space. For $q\in S^1$ and $p\in S^3$ put
+\[
+ \calE_{q,p}=\{f\in\emb(S^1,S^3)\mid f(q)=p\}.
+\]
+A path in $\calE_{q,p}$ is precisely an isotopy fixing the indicated
+value, by the compact-open exponential law. Write $\pi_0$ for the set
+of path components and $\mathfrak c=2^{\aleph_0}$.
+
+\begin{theorem}\label{thm:main}
+For every $q\in S^1$ and $p\in S^3$,
+\[
+                    \bigl|\pi_0(\calE_{q,p})\bigr|=\mathfrak c .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:unmarked}
+The space $\emb(S^1,S^3)$ also has $\mathfrak c$ path components.
+Even after allowing a change of parametrization at the endpoints,
+there are $\mathfrak c$ isotopy classes.
+\end{corollary}
+\begin{proof}
+Regard $S^3$ as the unit quaternions. The maps
+\[
+ f\longmapsto \bigl(f(q),\,p f(q)^{-1}f\bigr),
+ \qquad (a,g)\longmapsto a p^{-1}g
+\]
+are inverse homeomorphisms between $\emb(S^1,S^3)$ and
+$S^3\times\calE_{q,p}$. The first factor is path connected.
+An orientation-preserving circle homeomorphism is isotopic to the
+identity by linearly interpolating an increasing lift with the identity
+of $\R$. Composing with a fixed reflection handles the other orientation.
+Thus forgetting parametrizations identifies at most two path components
+in each class.
+\end{proof}
+
+This answers the general question in the negative, including
+Problem~1.81(a) of the new Kirby list~\cite{K3}. The more specific
+question there concerns the Bing sling. Melikhov~\cite{Melikhov}
+obstructs isotopies of that knot to a polygonal knot under additional
+conditions on the intermediate knots or on the extension to a
+two-component link. The use of nested patterns here is closely related
+to the constructions discussed in~\cite[\S5]{Melikhov}. We construct
+our own family. The argument leaves the assertion about the particular
+Bing sling in Problem~1.81(b) open.
+
+\subsection{How to separate two knots}\label{sec:scheme}
+
+Identify $S^1$ with $\T=\R/\Z$ by $E(s)=e^{2\pi i s}$ and $S^3$ with the
+unit sphere in $\C^2$. The standard marks are $0$ and $(1,0)$. Write
+$K_f=f(\T)$. We shall construct knots $f_A$ indexed by subsets
+$A\subseteq\N=\{0,1,\ldots\}$ with the property
+\begin{equation}\label{eq:obstruct}
+ \text{a marked isotopy from $f_A$ to $f_B$}
+ \quad\Longrightarrow\quad A\setminus B\ \text{is bounded}.
+\end{equation}
+Here is the numerical argument behind this implication.
+
+For a knot in an angular chart $D$, an integer linking cocycle $L$ off
+the knot, and a multiplier $\lambda\in\Q^\times$, we use a rank
+$\rk_D(K_f,L;\lambda)$. It is the dimension in degree one
+of a complex of bounded Alexander--Spanier cochains, with transport
+determined by the angle, $\lambda$, and $17^L$. We allow the rank to be infinite.
+Every assertion $\rk\ge k$ below only asks for $k$ independent classes.
+
+The family comes with a common chart, multipliers $\lambda_n$ and
+integers $m_n$. If an isotopy exists, one can choose integer cocycles
+$L_0,L_1$ on its two ends and a finite $C$ such that, with
+$r_0(n)=\rk_D(K_{f_A},L_0;\lambda_n)$ and
+$r_1(n)=\rk_D(K_{f_B},L_1;\lambda_n)$,
+\begin{align}
+ r_0(n)\ge k+C &\ \Longrightarrow\ r_1(n)\ge k
+                 &&\text{for every $n,k\in\N$},\label{eq:loss-intro}\\
+ n\in A &\ \Longrightarrow\ r_0(n)\ge m_n+n,\label{eq:on-intro}\\
+ n\notin B &\ \Longrightarrow\ r_1(n)\le m_n.\label{eq:off-intro}
+\end{align}
+For $n\in A\setminus B$ with $n>C$, take $k=m_n+1$ to get a
+contradiction. Repeating each input bit at arbitrarily large indices
+will give the required number of components.
+
+There are two uniformity issues. For \eqref{eq:loss-intro}, the time
+subdivision on which one can compare ranks may depend on $\lambda_n$.
+Each step within a chart is an isomorphism. Only a change of chart
+costs dimension, and a finite list of chart changes works for all $n$.
+For \eqref{eq:off-intro}, the bound $m_n$ must be chosen before the
+multiplier, since the number of copies needed in \eqref{eq:on-intro}
+determines how fine the pattern must be. We separate the bound,
+which depends on the old solid torus, from a tolerance on the angle,
+which can be chosen later.
+
+Sections~\ref{sec:germ}--\ref{sec:loss} prove these comparison and
+upper-bound statements. In \secref{sec:trace} we construct a single
+cocycle on the trace complement, normalized only at the starting end.
+Sections~\ref{sec:geometry}--\ref{sec:layers} produce the classes used
+in \eqref{eq:on-intro}. We build the family and complete the proof in
+\secref{sec:tree}.
+
+\section{Bounded cochains near the diagonal}\label{sec:germ}
+
+Use $F=\Q$, with $\norm{2}=1/2$. We use completeness, the ultrametric
+inequality and the fact that every connected subset of $F$ is a point.
+The last fact follows since ultrametric balls are both open and closed.
+All the metric spaces in the cochain construction are compact.
+
+\subsection{The complex}
+
+Let $A$ be a closed subset of $X$. A cochain of degree $j$ is a bounded
+function $c:X^{j+1}\to F$. Say that $c$ \emph{decays at $A$} if
+\begin{equation}\label{eq:decay}
+ c(x_0,\ldots,x_j)\longrightarrow 0
+ \quad\text{as }(x_0,\ldots,x_j)\longrightarrow (a,\ldots,a)
+ \quad\text{for each } a\in A .
+\end{equation}
+This includes the value at the limiting tuple. By compactness of $A$,
+for every $\epsilon>0$ a single radius works in the estimate
+$\norm{c}\le\epsilon$ on tuples in a ball of that radius about any
+$a\in A$. We write $\calA^j_A$ for these cochains and
+$\calN^j=\calA^j_X$ for the cochains negligible along the entire diagonal.
+No continuity is required of the functions. In particular, the radius
+in \eqref{eq:decay} can shrink as $\epsilon$ decreases.
+
+A transport $T:X^2\to F^\times$ has $T(x,x)=1$, $\norm{T(x,y)}\le2$,
+and is \emph{flat off $A$}. This means that each point of $X\setminus A$
+has a neighborhood on which
+\begin{equation}\label{eq:flat}
+                   T(x,y)T(y,z)=T(x,z)
+\end{equation}
+for all triples. The convention is that $T(x,y)$ transports from $y$
+back to $x$. Define
+\begin{align*}
+ C^j_T(X,A)&=\calA^j_A/\calN^j,\\
+ (d_Tc)(x_0,\ldots,x_{j+1})
+ &=T(x_0,x_1)c(x_1,\ldots,x_{j+1})\\
+ &\hspace{1em}+\sum_{i=1}^{j+1}(-1)^i
+             c(x_0,\ldots,\widehat x_i,\ldots,x_{j+1}).
+\end{align*}
+Boundedness of $T$ preserves both conditions. With $T_{ij}=T(x_i,x_j)$,
+the second differential is
+\[
+ (d_T^2c)(x_0,\ldots,x_{j+2})
+   =(T_{01}T_{12}-T_{02})c(x_2,\ldots,x_{j+2}).
+\]
+Off $A$ the factor in parentheses vanishes locally. At $A$ the last
+factor tends to zero. Thus $d_T^2=0$ on the quotient. Denote the
+cohomology by $\calH^j_T(X,A)$. In degree one a representative $b$
+satisfies
+\[
+        T(x,y)b(y,z)-b(x,z)+b(x,y)\longrightarrow0
+\]
+at each diagonal triple. Its class vanishes precisely when some
+$a\in\calA^0_A$ satisfies
+\begin{equation}\label{eq:primitive}
+ b(x,y)-\bigl(T(x,y)a(y)-a(x)\bigr)\longrightarrow0
+\end{equation}
+at each diagonal pair. We call $a$ a potential.
+
+We record three elementary operations.
+\begin{enumerate}
+\item Restriction to a closed subspace $Z$ gives a surjective map of
+complexes to $C^*_{T|Z}(Z,A\cap Z)$. To lift any one cochain, extend
+its representative by zero on tuples having an entry outside $Z$.
+This respects decay by closedness of $Z$. An element in the kernel
+has a representative vanishing on all tuples in $Z$, by subtracting
+the zero extension of its negligible restriction.
+\item If $g:X\to F^\times$ and $g^{-1}$ are bounded and
+\begin{equation}\label{eq:gauge}
+                   g(x)T(x,y)=S(x,y)g(y)
+\end{equation}
+holds on all pairs in some neighborhood of each point off $A$, then
+$c\mapsto g(x_0)c$ is an isomorphism from the $T$ complex to the $S$
+complex. The only possible differential error is a bounded factor
+times a cochain decaying at $A$. We call $g$ a gauge.
+\item If $X\setminus A\subset Z$ with $Z$ closed, restriction is
+injective on $\calH^1$. Indeed, extend a potential on $Z$ by zero.
+Equation~\eqref{eq:primitive} holds off $A$ since $Z$ contains a
+neighborhood of each such point. At $A$ both terms decay.
+\end{enumerate}
+
+\subsection{A controlled homotopy}
+
+The following argument is the reason for using a complete non-Archimedean
+field. A homotopy preserving the deleted set need not preserve its
+complement. We use an approximate transport along the homotopy and
+correct the resulting primitive by iteration.
+
+\begin{lemma}[Controlled homotopy]\label{lem:prism}
+Let $Z$ be closed in $X$. Suppose $H:I\times X\to X$ is continuous,
+$H_0=\id$, $H_s(A)\subset A$, $H_s(Z)\subset Z$, and either
+$H_1(X)\subset Z$ or $H_1(X)\subset A$. Suppose functions $P_s:X\to F$
+satisfy $P_0=1$, $\norm{P_s(x)}\le2$ and, for some $\eta>0$,
+\begin{align}
+ \norm{P_s(x)T(H_sx,H_tx)-P_t(x)}&\le \tfrac14
+                    &&(\abs{s-t}<\eta),\label{eq:vert}\\
+ \norm{P_s(x)T(H_sx,H_sy)-T(x,y)P_s(y)}&\le \tfrac14
+                    &&(d(x,y)<\eta).\label{eq:square}
+\end{align}
+Then restriction to $Z$ induces an isomorphism in degree one.
+In particular, for $Z=\varnothing$ and $H_1(X)\subset A$,
+$\calH^1_T(X,A)=0$.
+\end{lemma}
+
+\begin{proof}
+We prove that the kernel complex of restriction has zero cohomology
+in degrees $j=1,2$. The assertion follows from exactness, using
+surjectivity on cochains. Concretely, for surjectivity in degree one
+lift a cocycle and solve for its degree-two defect in the kernel.
+For injectivity subtract the differential of a lifted potential and
+use exactness in degree one.
+
+Fix a representative $c\in\calA^j_A$ which vanishes on $Z^{j+1}$,
+with $d_Tc\in\calN^{j+1}$. Suppose $\norm{c}\le M$, $M>0$, on all
+sufficiently small tuples, meaning all tuples of diameter below some
+positive number. Initially a global bound will do. We construct a
+degree-$(j-1)$ cochain $b\in\calA^{j-1}_A$, zero on $Z^j$, with
+\begin{equation}\label{eq:improve}
+ \sup\norm{b}\le2M,\qquad
+ \norm{c-d_Tb}\le M/2 \quad\text{on sufficiently small tuples}.
+\end{equation}
+
+For a single step $s<t$, write $f=H_s$, $g=H_t$, $p=P_s$, $q=P_t$.
+Set
+\[
+ R_jc(x_0,\ldots,x_{j-1})=
+   \sum_{i=0}^{j-1}(-1)^i
+   c(fx_0,\ldots,fx_i,gx_i,\ldots,gx_{j-1}),
+ \qquad B=-p(x_0)R_jc .
+\]
+On $\mathbf x=(x_0,\ldots,x_j)$ put $\mathbf x'=(x_1,\ldots,x_j)$.
+The prism identity with the two transport errors retained is
+\begin{align}
+ &p(x_0)c(f\mathbf x)-q(x_0)c(g\mathbf x)-(d_TB)(\mathbf x)
+       \notag\\
+ &\quad=\bigl(p(x_0)T(fx_0,gx_0)-q(x_0)\bigr)c(g\mathbf x)
+       \notag\\
+ &\qquad-\bigl(p(x_0)T(fx_0,fx_1)-T_{01}p(x_1)\bigr)
+                    R_jc(\mathbf x')
+       -p(x_0)R_{j+1}(d_Tc)(\mathbf x).\label{eq:prism}
+\end{align}
+Indeed, expand the last prism. Omitting an entry away from the repeated
+index gives the corresponding face of $R_jc$ with the opposite sign
+in the coboundary. Faces at the repeated index cancel in consecutive
+summands, leaving the end faces. The two terms in parentheses account
+for the initial vertex in the twisted differential.
+
+Choose the time mesh and then the tuple diameter small enough that
+\eqref{eq:vert}--\eqref{eq:square} apply and all the displayed prism
+tuples satisfy the bounds $M$ for $c$ and $M/4$ for $d_Tc$. Also require
+the bound $M/16$ for $c$ on the prism tuples based sufficiently near
+$A$. These choices follow from uniform continuity of $H$, preservation
+of $A$ and \eqref{eq:decay}. In the case $H_1(X)\subset A$, require the
+last bound on every terminal tuple of small diameter. In the other case
+$c$ vanishes on terminal tuples.
+
+The right side of \eqref{eq:prism} has norm at most $M/2$.
+On summing over the time mesh the end faces telescope, and the
+ultrametric inequality keeps the same error bound for the entire sum.
+The terminal term has norm at most $M/8$. Thus $b'=\sum B$ satisfies the
+second bound of \eqref{eq:improve}. It is zero on $Z^j$, has norm
+at most $2M$ on small tuples and at most $M/8$ on tuples near $A$.
+
+A fixed mesh gives only this last estimate, whereas admissibility
+requires decay to zero. Replace $b'$ by
+\[
+ b(\mathbf y)=
+ \begin{cases}
+ b'(\mathbf y)&\text{if }M/8<\norm{b'(\mathbf y)}\le 2M,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+This makes $b$ zero near the diagonal over $A$ and globally bounded.
+On small tuples the change in $d_Tb'$ has norm at most $2(M/8)$.
+This proves \eqref{eq:improve}.
+
+Apply the construction successively to the residuals with bounds
+$M, M/2, M/4,\ldots$, choosing fresh meshes and radii at each step.
+The residuals are closed modulo negligible cochains since $d_T^2$
+is negligible on admissible cochains. The corrections converge in
+sum uniformly by completeness and \eqref{eq:improve}. Their sum is
+admissible and zero on $Z^j$. For any prescribed error, first take
+a partial sum whose remaining differential has uniformly smaller
+norm, then take the radius provided by that finite stage. The final
+residual is negligible, as required.
+\end{proof}
+
+
+\section{Angular transport and short isotopies}\label{sec:angular}
+
+Equip $\T$ with the distance in turns. For $a,b\in\T$ let
+$\turn(a,b)\in[-1/2,1/2)$ represent $b-a$. On pairs at distance
+less than $1/2$ it is continuous. We write $[s]$ for the class of
+$s\in\R$ and $\ph(a)\in[0,1)$ for the preferred lift.
+
+\subsection{Two factors of the transport}
+
+An \emph{integer cocycle off $A$} is a function $L:X^2\to\Z$ with
+zero diagonal, such that locally about each point off $A$,
+$L(x,y)+L(y,z)=L(x,z)$ for all triples. We impose no bound on $L$.
+Put $u=17$. For every $\ell\in\Z$,
+\begin{equation}\label{eq:17}
+               \norm{u^\ell}=1,\qquad \norm{u^\ell-1}\le1/16.
+\end{equation}
+Indeed $u\in1+16\Z_2$, a multiplicative subgroup of $\Z_2^\times$.
+
+For $\lambda\in F^\times$ let $v=v_2(\lambda)$ and
+$\lambda^\circ=2^{-v}\lambda$. On the real line put
+\begin{equation}\label{eq:weight}
+ w_\lambda(s)=2^{\fl{vs}}(\lambda^\circ)^{\fl{s}},
+ \qquad h_\lambda=\min\{1/4,(1+\abs{v})^{-1}\}.
+\end{equation}
+Then $w_\lambda(s+j)=\lambda^j w_\lambda(s)$ for $j\in\Z$.
+For $d(a,b)<h_\lambda$, take lifts $s,t$ with
+$\abs{t-s}<h_\lambda$ and set
+\[
+                 W_\lambda(a,b)=w_\lambda(t)/w_\lambda(s).
+\]
+Set $W_\lambda=1$ on the remaining pairs. Common integral shifts of
+the lifts cancel. On short edges the two floors of $vs,vt$ differ
+by at most one, so $\norm{W_\lambda}\le2$. The ratios telescope
+on triples admitting simultaneous lifts of span less than $h_\lambda$.
+There is consequently a radius $r_\lambda>0$ on whose balls the
+transport is flat. Its product along a positive turn is $\lambda$.
+
+For a continuous angle $\theta$ in an open set, extend $\theta$ arbitrarily
+to the rest of $X$. The full transport is
+\begin{equation}\label{eq:transport}
+ T(x,y)=W(x,y)u^{L(x,y)},\qquad
+ W(x,y)=W_\lambda(\theta x,\theta y).
+\end{equation}
+At every point where $\theta$ is continuous on a neighborhood and $L$
+is locally additive this is flat. Everywhere on $X^2$,
+\begin{equation}\label{eq:near}
+             \norm{T}\le2,\qquad \norm{T-W}\le1/8.
+\end{equation}
+The estimates include pairs lying on the knot or straddling the trace.
+
+We will change angles and integer cocycles. If $\theta'=\theta+[e]$
+where $e$ is a bounded continuous real function on an open set, then
+\begin{equation}\label{eq:framechange}
+       g(x)=w_\lambda(s)/w_\lambda(s+e(x)),\qquad [s]=\theta(x),
+\end{equation}
+is a gauge from the old to the new angular transport there. Indeed,
+the formula is independent of the lift, and sufficiently near each
+point the lifts and their shifts can be used simultaneously. Both
+$g$ and its reciprocal are bounded since the valuation floors in the
+ratio have bounded difference. In particular one may use
+$e(x)=\turn(\theta x,\theta' x)$ when the distance is less than $1/4$.
+If $L'=L+k(x)-k(y)$ locally, then $u^{k(x)}$ is a gauge from $T$ to
+the transport with $L'$, even for unbounded integer $k$.
+Gauges defined on the open set can be extended by $1$ elsewhere.
+
+\subsection{From angular motion to a controlled homotopy}
+
+Suppose $\pi:X\to Y$ is continuous between compact metric spaces.
+Let $W$ on $Y$ have unit diagonal, norm at most $2$, and be flat on
+each ball $B(y,r)$ centered at $y\in U\subset Y$. On $X$ assume
+$\norm{T-\pi^*W}\le1/8$ on sufficiently short edges. Suppose $H$
+has the topological properties in \lemref{lem:prism}, and
+\begin{equation}\label{eq:motion}
+ d(\pi H_sx,\pi x)<r/3,\qquad
+ \pi H_sx=\pi x\text{ if }\pi x\notin U.
+\end{equation}
+Then we can take
+\[
+                     P_s(x)=W(\pi x,\pi H_sx).
+\]
+Indeed, for nearby $x,y$ the four projected points
+$\pi x,\pi y,\pi H_sx,\pi H_sy$ are contained in one allowed ball if
+either of the first two is in $U$. Otherwise both are stationary.
+In both cases the square in \eqref{eq:square} commutes exactly for
+$\pi^*W$. The analogous identity for \eqref{eq:vert} uses the three
+points $\pi x,\pi H_sx,\pi H_tx$. By uniform continuity we can make
+the edges on which $T$ is used sufficiently short. Replacing $\pi^*W$
+by $T$ introduces errors of norm at most $2\cdot(1/8)=1/4$. Their
+difference still satisfies this bound.
+
+\subsection{Charts and ranks}
+
+A chart $D=(U,V,\theta)$ consists of open subsets of $S^3$ with
+$\overline U\subset V$, and a continuous angle $\theta:V\to\T$.
+We require $U^c$ to be a finite union of closed spherical caps of
+chordal radius at most $1$. Such caps, and their nonempty intersections,
+are contractible by normalized straight segments. In fact a cap with
+center $a$ and radius $d\le1$ is given by
+$\langle a,x\rangle\ge1-d^2/2>0$. Normalization of a chord preserves
+all such inequalities.
+
+Given a compact $K\subset V$, one obtains $U$ with $K\subset U$ by
+covering $V^c$ by the interiors of finitely many caps missing $K$ and
+taking the complement of their union. A chart \emph{fits} a parametrized
+knot $f$ if $K_f\subset U$ and
+\[
+                     d(\theta(f(s)),s)<1/10\qquad(s\in\T).
+\]
+Every knot has a fitting chart. Extend $f(s)\mapsto E(s)$ from its
+compact image by the Tietze extension theorem in two real coordinates,
+and normalize on the open set where the extension is nonzero. A fitting
+chart continues to fit nearby knots in a continuous family, by
+compactness of $\T$.
+
+For $K\subset U$ compact and $L$ an integer cocycle off $K$, set
+\begin{equation}\label{eq:rank}
+ A_D(K)=U^c\cup K,\qquad
+ \rk_D(K,L;\lambda)=\dim_F\calH^1_T(S^3,A_D(K))
+\end{equation}
+with $T$ as in \eqref{eq:transport}. The arbitrary extension of the
+angle outside $V$ has no effect. For fixed $\lambda$ the angular part
+is flat on every ball of some common radius $r>0$ centered in $U$,
+by compactness of $\overline U$ in $V$.
+
+\begin{proposition}[One chart]\label{prop:fixed}
+Let $f_t$ be an isotopy with $K_t=K_{f_t}\subset U$ for all $t$.
+Let $L$ be an integer cocycle off the trace
+$\Gamma=\{(t,f_t(s))\mid t\in I,\,s\in\T\}$ in $I\times S^3$.
+Write $L_t$ for the restriction to the time-$t$ slice. For every
+$\lambda\in F^\times$, the ranks $\rk_D(K_t,L_t;\lambda)$ are equal
+for all $t$.
+\end{proposition}
+
+\begin{proof}
+Fix the multiplier and choose $r$ as above. We work on a short closed
+time interval $J$ with $X=J\times S^3$, $\pi(t,x)=x$, and deleted set
+\[
+       A=(J\times U^c)\cup(\Gamma\cap X).
+\]
+Use the angular factor pulled back by $\pi$ and the restriction of $L$.
+This transport is flat off $A$ and satisfies \eqref{eq:near}.
+
+We construct a continuous map $G(a,t,x)$ from $J^2\times S^3$ to $S^3$
+with
+\begin{align*}
+ G(t,t,x)&=x,&
+ G(a,t,f_t(s))&=f_a(s),\\
+ G(a,t,x)&=x\quad(x\notin U),&
+ d(G(a,t,x),x)&<r/3 .
+\end{align*}
+Prescribe the displacement in $\R^4$ on the three closed sets in
+these equations. It is zero on the time diagonal and outside $U$,
+and equals $f_a(s)-f_t(s)$ on the moving knot. The prescriptions
+agree on overlaps. The map $(a,t,s)\mapsto(a,t,f_t(s))$ is a compact
+embedding, so the displacement is continuous on this closed union.
+Choose $\epsilon<\min(1,r/6)$. On sufficiently short intervals the
+prescribed norm is less than $\epsilon$, uniformly in the starting
+time. Extend coordinatewise by Tietze and project radially onto the
+closed $\epsilon$-ball. Add the extension to $x$ and normalize. This
+changes $x$ by at most $2\epsilon$ and gives the required $G$.
+
+Fix $e\in J$. With $a=(1-s)t+se$ define
+\[
+              H_s(t,x)=(a,G(a,t,x)).
+\]
+This homotopy preserves $A$, fixes $Z=\{e\}\times S^3$, ends in $Z$,
+and satisfies \eqref{eq:motion}. Hence restriction to \emph{each}
+slice is an isomorphism in degree one by \lemref{lem:prism}.
+A finite subdivision of $I$ proves the proposition.
+\end{proof}
+
+The map $G$ is used only on the pair $(X,A)$. It may take exterior
+points onto the trace and need have no inverse. In particular the
+argument makes no local flatness assumption at any time.
+
+
+\section{Finite losses and the uniform comparison}\label{sec:loss}
+
+For possibly infinite dimensions $r,s$, write $r\preceq_c s$ if
+$r\ge k+c$ implies $s\ge k$ for every finite $k\ge0$. The constants
+add under composition. We first bound the cost of changing the set
+where cochains must decay.
+
+\subsection{Potentials on patches}
+
+For a subset $Q\subset X$ we say $a$ solves the \emph{centered}
+equation on $Q$ if
+\begin{equation}\label{eq:center}
+       b(y,x)-T(y,x)a(x)+a(y)\longrightarrow 0
+                 \qquad (y\to x,\ y\in Q)
+\end{equation}
+for each $x\in Q$. This version can be checked separately on the
+members of a finite closed cover, provided the potentials agree on
+overlaps. We give three facts used in the patching argument.
+
+\begin{enumerate}
+\item On a compact cap $Q$ where $T$ is flat, the restriction of any
+closed representative $b$ has a bounded potential with no decay
+condition imposed on $Q$. To see this, contract the cap to its
+center by normalized chords. Take a common subdivision of the
+contraction tracks so fine that consecutive images of nearby points
+lie in one flat neighborhood. This is possible by compactness.
+The product of transports from each point to the center along these
+tracks is a gauge to the constant transport $1$. Indeed, multiply
+the commuting squares for each step. The product and its reciprocal
+are bounded by $2^m$ for $m$ steps, since reversing a short edge
+inverts its transport. With transport $1$, \lemref{lem:prism}
+applies to the contraction, with $A=\varnothing$, $Z$ the center
+and $P_s=1$. Degree one on a point is zero. Transform the potential
+back by the gauge.
+\item On a path-connected set where $T$ is flat, two solutions of
+\eqref{eq:center} agreeing at one point agree everywhere. Their
+difference $a$ satisfies $a(y)-T(y,x)a(x)\to0$. Locally at $z$ put
+$g(y)=T(z,y)$. Flatness gives $g(y)T(y,x)=g(x)$ and $g$ is bounded,
+so $ga$ is continuous on this neighborhood. Subdivide a path from the
+point of agreement into intervals in such neighborhoods. The product
+$ga$ is constant on each interval by total disconnectedness of $F$.
+As each local $g$ is nonzero, vanishing propagates along the path.
+\item If $b$ is closed modulo negligible cochains and $b(y,x)\to0$
+as $y\to x$ with fixed $x$, then $b(y,z)\to0$ as $(y,z)\to(x,x)$.
+Indeed
+\begin{equation}\label{eq:upgrade}
+ b(y,z)=(d_T b)(y,z,x)-T(y,z)b(z,x)+b(y,x).
+\end{equation}
+The same observation applies to $b-d_Ta$ when $a$ is admissible.
+\end{enumerate}
+
+\begin{lemma}[Adding and removing a closed set]\label{lem:patch}
+Let $D=(U,V,\theta)$ be a chart, $K\subset H\subset U$ compact
+sets, and $G\subset S^3$ compact and disjoint from $H$. Put
+$A=U^c\cup K$ and write $r(B)=\dim_F\calH^1_T(S^3,B)$, where $T$
+is flat on $V\setminus K$.
+\begin{enumerate}
+\item There is a finite $c=c(D,H,G)$ with
+$r(A)\preceq_c r(A\cup G)$, independently of $T$ and of $K\subset H$.
+\item If $G$ is a union of $l$ caps, each contained in $U^c$ or in
+$V\setminus K$, then $r(A\cup G)\preceq_l r(A)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), cover $G$ by interiors of finitely many caps each contained
+in $U^c$ or in $V\setminus H$. Such caps are available since
+$\overline U\subset V$. Include the fixed caps making up $U^c$ in
+the list $Q_1,\ldots,Q_m$. Take $k+m^2$ independent classes for $A$
+and choose closed representatives. For each representative choose
+a bounded potential on each flat cap as above. On a cap contained in
+$U^c$ always choose zero, which solves \eqref{eq:center} by decay.
+
+Choose one point in each nonempty $Q_i\cap Q_j$. Require the two
+potentials at that point to have equal values. For linear combinations
+of the chosen representatives and potentials these are at most $m^2$
+scalar linear equations. The kernel has dimension at least $k$. On
+each overlap the equations imply actual agreement, by path connectedness
+and uniqueness, or because both potentials are zero. This includes
+overlaps with the caps making up $U^c$.
+
+For a combination in this kernel glue the potentials on the union
+and extend by zero elsewhere. The resulting $a$ is bounded. On the
+part of the union in $A$ it is zero, since all caps avoid $K$ and
+the exterior caps cover $U^c$. At each such point \eqref{eq:center}
+and decay of $b$ imply decay of $a$ within every cap containing the
+point. Finiteness and closedness give decay at $A$ in the ambient
+space. Now $b-d_Ta$ satisfies the centered zero condition on a
+neighborhood of $G$, so \eqref{eq:upgrade} gives decay at $G$.
+Choosing $k$ independent combinations yields independent classes
+for $A\cup G$, since any relation there would still hold for $A$.
+Thus $c=m^2$ works.
+
+For (ii) consider the map on cohomology given by relaxing decay from
+$A\cup G$ to $A$. If $l+1$ independent classes were in its kernel,
+choose potentials admissible at $A$ for their representatives. Some
+nontrivial linear combination of these potentials vanishes at one
+chosen point of each of the $l$ caps. On each flat cap both this
+combination and zero solve the same centered equation, because the
+combined representative decays there. Hence the combination vanishes
+on the cap. The other caps lie in $A$. Now \eqref{eq:center} in the
+ambient space implies decay of the potential at every point of $G$.
+This contradicts independence for $A\cup G$. The kernel has dimension
+at most $l$, giving the claim.
+\end{proof}
+
+The argument for (ii) also works in an arbitrary compact metric space
+with $G$ a finite union of path-connected compact pieces on which $T$
+is flat, or pieces contained in $A$. We will use it for a boundary torus.
+
+\subsection{Changing charts}
+
+\begin{theorem}[Uniform comparison]\label{thm:comparison}
+Let $f_t$ be an isotopy, $D_0,D_1$ charts fitting $f_0,f_1$, and
+$\Gamma$ its trace. There is an integer $C\ge0$ such that for every
+integer cocycle $L$ off $\Gamma$ and every $\lambda\in F^\times$,
+\begin{equation}\label{eq:comparison}
+ \rk_{D_0}(K_0,L_0;\lambda)
+        \preceq_C \rk_{D_1}(K_1,L_1;\lambda).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First consider a single knot with image $K$ and two fitting charts
+$D=(U,V,\theta)$, $D'=(U',V',\theta')$. The open set
+\[
+       O=\{x\in U\cap U'\mid d(\theta x,\theta'x)<1/4\}
+\]
+contains $K$, since $2/10<1/4$. Cover $O^c$ by interiors of $l$
+caps missing $K$, each contained in $(U')^c$ or $V'\setminus K$.
+Write $G$ for their union. The two enlarged deleted sets both equal
+$K\cup G$. We have a comparison in three steps,
+\begin{equation}\label{eq:three}
+\begin{aligned}
+ \dim\calH^1_{T_D}(S^3,A_D(K))
+  &\preceq_{m^2} \dim\calH^1_{T_D}(S^3,K\cup G)\\
+  &=\dim\calH^1_{T_{D'}}(S^3,K\cup G)\\
+  &\preceq_l \dim\calH^1_{T_{D'}}(S^3,A_{D'}(K)).
+\end{aligned}
+\end{equation}
+Here $m$ is the number of caps used in \lemref{lem:patch}(i) for
+$D,H=K,G$. The equality uses \eqref{eq:framechange} on $O$ with
+the same integer cocycle. The last comparison is
+\lemref{lem:patch}(ii) for $D'$. All covers have been chosen using
+only $K$ and the two charts.
+
+Now cover $I$ by open time intervals on each of which a single
+chart fits the family. By compactness and a Lebesgue number choose
+a finite partition such that each closed subinterval has such a chart.
+Use \propref{prop:fixed} on each subinterval. At each common endpoint
+use \eqref{eq:three}, also allowing changes to and from the specified
+end charts. The two sides of a change have exactly the same $L_t$
+because $L$ is defined on the whole trace complement. The sum of
+the finitely many integers $m^2+l$ gives $C$. The finer subdivisions
+inside \propref{prop:fixed} add zero to this sum.
+\end{proof}
+
+
+\subsection{A bound for knots in a fixed solid torus}\label{sec:inactive}
+
+Write $\tube=\T\times\C$, $V_a=\T\times\{z\mid |z|<a\}$ and
+$\drum{a}=\T\times\{z\mid |z|\le a\}$. Set $\alpha(s,z)=s$.
+
+\begin{proposition}[Uniform upper bound]\label{prop:budget}
+Suppose $f:\tube\to S^3$ is an open embedding with
+$f(\drum4)\subset U$ and $d(\theta f(x),\alpha(x))<1/4$
+on $\drum4$. There is a finite $m=m(D,f)$ with the following property.
+For each $\lambda$ there is a $\delta_\lambda>0$ depending only on
+$\lambda$ such that if $k:\T\to\drum{7/2}$ is an embedding with
+\begin{equation}\label{eq:narrow}
+               d(\alpha k(s),s)<\delta_\lambda\quad (s\in\T),
+\end{equation}
+then $K=f(k(\T))$ satisfies $\rk_D(K,L;\lambda)\le m$ for
+\emph{every} integer cocycle $L$ off $K$.
+\end{proposition}
+
+\begin{proof}
+Take $H=f(\drum{7/2})$ and $G=S^3\setminus f(V_4)$.
+Apply \lemref{lem:patch}(i), obtaining $c$ before $\lambda,k,L$ are
+chosen. After adding $G$ to the deleted set, restriction to
+$f(\drum4)$ is injective on degree one by the third operation of
+\secref{sec:germ}. Pull back to $\drum4$. The new deleted set there
+is $k(\T)\cup\bd\drum4$. Removing the connected boundary torus from
+it costs at most one dimension by the proof of
+\lemref{lem:patch}(ii). Change the angle to $\alpha$ by
+\eqref{eq:framechange}. It suffices to prove
+\[
+       \calH^1_{\,\alpha^*W_\lambda\,u^{f^*L}}
+                  (\drum4,k(\T))=0 .
+\]
+
+Choose $\delta_\lambda<\min(1/4,r_\lambda/6)$, with $r_\lambda$
+the flatness radius on $\T$. On $k(\T)$ the real correction
+$e(k(s))=\turn(\alpha k(s),s)$ is continuous. Extend it to
+$\drum4$ with $\abs{e}\le\delta_\lambda$ by Tietze. Then
+$a(x)=\alpha(x)+[e(x)]$ satisfies $ak=\id$, and $P=ka$ is a
+retraction onto the knot. Its angular displacement is at most
+$2\delta_\lambda$. Interpolate from $x$ to $P(x)$ by the short
+arc in $\T$ and by a straight segment in the disk. This fixes the
+knot pointwise. Condition~\eqref{eq:motion} holds with $\pi=\alpha$,
+$Y=\T$ with all centers allowed and $r=r_\lambda$. Equations~\eqref{eq:near}
+and \lemref{lem:prism} give the vanishing. Thus $m=c+1$ works.
+\end{proof}
+
+Only the angular error in \eqref{eq:narrow} depends on the multiplier.
+The transverse coordinates of the embedded curve can vary throughout
+the smaller solid torus.
+
+
+\section{A normalized cocycle on the trace complement}\label{sec:trace}
+
+To apply \thmref{thm:comparison} we need an integer cocycle whose
+values at the initial knot can be used to detect the inserted
+patterns. We construct it explicitly. The only hypothesis on later
+knots will be that they form a marked isotopy.
+
+\subsection{Reading an integer cocycle}
+
+If $J$ is locally additive along a path $\gamma$, write
+$\readL{J}{\gamma}$ for the sum of $J(\gamma(t_i),\gamma(t_{i+1}))$
+over a subdivision so fine that each subpath lies in an additivity
+neighborhood. Refining one interval preserves its sum, and common
+refinements prove independence. The reading on a loop is unchanged
+under a free homotopy of loops in the domain of local additivity.
+Subdivide the parameter square into small rectangles, each mapping
+into one additivity neighborhood, and cancel the readings of their
+common sides. The two end tracks of the basepoint cancel as well.
+
+The same proof with ordered products gives transport for locally flat
+group-valued edges. In that case a change of basepoint conjugates the
+loop product. In particular, on a path-connected locally path-connected
+space an integer cocycle with zero reading on all loops is locally
+of the form $k(y)-k(x)$. Take $k(x)$ to be the reading of any path
+from a fixed point to $x$, and use small path-connected neighborhoods.
+On a torus it suffices to test the two generating circles. For example,
+lift a loop to $\R^2$ and interpolate the lift with a broken path having
+the same endpoints and integral coordinate displacements. The same
+argument on $\T\times\C$ uses just the longitudinal generator.
+
+The circle has the integer \emph{carry} cocycle
+\begin{equation}\label{eq:carry}
+ \car(a,b)=\ph(a)+\turn(a,b)-\ph(b).
+\end{equation}
+On small triples the short differences add. On a path with real lift
+$h$ the carry sum is the change in $h-\ph([h])$. Thus on a loop
+the carry reads the degree.
+
+Use the initial tube
+\begin{equation}\label{eq:world}
+ B:\tube\longrightarrow S^3,\qquad
+ B(s,z)=\frac{(E(s),z)}{\sqrt{1+|z|^2}}.
+\end{equation}
+It is a homeomorphism onto the open set where the first complex
+coordinate is nonzero. To invert, normalize that coordinate and
+divide the second one by the modulus of the first. On the boundary
+of $\drum4$ use the loops
+\[
+       \ell(v)=(v,4),\qquad \mu(v)=(0,4E(v)),\qquad v\in\T .
+\]
+We say $J$ is \emph{normalized} if
+$\readL{J}{\ell}=0$ and $\readL{J}{\mu}=1$.
+
+\begin{proposition}[Initial normalization]\label{prop:trace}
+Let $f_t$ be an isotopy with $f_t(0)=(1,0)$ for all $t$. Suppose
+\begin{equation}\label{eq:initial}
+ K_0\subset B(\drum{7/2}),\qquad
+ d(\alpha B^{-1}f_0(s),s)<1/10 \quad(s\in\T).
+\end{equation}
+There is an integer cocycle $L$ off $\Gamma$ in $I\times S^3$ for
+which $B^*L_0$ is normalized.
+\end{proposition}
+
+\subsection{Capping the projected arc}
+
+Write points of $S^3$ as $(a+ib,c)$, $a,b\in\R$, $c\in\C$. Project
+stereographically from the mark by
+\[
+ \Pi(a+ib,c)=\frac{(b,c)}{1-a}\in\R\times\C,\qquad
+               \|\Pi(a+ib,c)\|^2=\frac{1+a}{1-a}.
+\]
+This projection is injective. For $0<s<1$ write
+$D(t,s)=\Pi f_t([s])$, well-defined by injectivity and the mark.
+For $y=(t,x)\in Y=(I\times S^3)\setminus\Gamma$ write
+$X=\Pi x=(H,W)$, $R=|H|+|W|$.
+
+Choose a continuous $e=e(R)\in(0,1/64]$ so that
+\begin{equation}\label{eq:escape}
+  0<\min(s,1-s)\le2e
+   \quad\Longrightarrow\quad
+                  \|D(t,s)\|>R+1\quad\text{for all }t.
+\end{equation}
+Here and below we use a simple continuous choice of small radii.
+For a closed set of bad pairs $(z,r)$ in a metric product with
+$r\ge0$, missing all $(z,0)$, adjoin $\{r\ge1\}$ and take one
+quarter of the distance from $(z,0)$ to the resulting closed set,
+capped by any desired positive constant. The result is positive
+and continuous, and even twice the chosen radius is safe.
+For \eqref{eq:escape} take the projection onto $(R,r)$ of
+\[
+  \min(s,1-s)\le r,\qquad
+     1-\Re(f_t([s])_1)\ge \frac{1}{(R+2)^2+1},
+                \qquad (t,s)\in I^2.
+\]
+The projection is closed by compactness, and misses $r=0$ by the
+mark. The squared-length formula proves \eqref{eq:escape}.
+
+For $v\in I$ put $m(v)=\min(v,1-v)$ and
+\begin{align}
+ c_e(v)&=v+\tfrac18\max(0,1-v/e)
+                  -\tfrac18\max(0,1-(1-v)/e),\notag\\
+ b_e(v)&=\min\{1,\max(0,m(v)/e-1)\},\notag\\
+ F(v,y)&=D\bigl(b_e(v)t,c_e(v)\bigr)-b_e(v)X.\label{eq:capped}
+\end{align}
+Thus $c_e$ runs from $1/8$ to $e$, agrees with $v$ on $[e,1-e]$,
+and runs from $1-e$ to $7/8$ on the last interval. The vector $F$
+is continuous with fixed endpoints $D(0,1/8)$ and $D(0,7/8)$.
+It never vanishes. For $m(v)\le e$ the subtraction is zero and
+\eqref{eq:initial} keeps the initial angle away from $1/2$, excluding
+the antipode of the pole. For $e\le m(v)\le2e$ use
+\eqref{eq:escape} and $\|b_e(v)X\|\le R$. On the remaining part use
+$y\notin\Gamma$ and injectivity of $\Pi$. In particular no limiting
+direction at the mark is needed.
+
+\subsection{A finite sum of direction increments}
+
+For $d=(h,w)\in(\R\times\C)\setminus\{0\}$ define
+\[
+ \epsilon(d)=\mathbf 1_{\{h\ge0\}},\qquad
+ \chi(d)=\tfrac12\left(1+\frac{h}{\max(|h|,|w|)}\right),\qquad
+ E(\vartheta(d))=w/|w|\quad(w\ne0).
+\]
+Set $\vartheta(d)=0$ when $w=0$. Call $(d,d')$ good if both are in
+the same strict polar region $h>|w|$ or $h<-|w|$, or if both
+complex coordinates are nonzero and the azimuths have distance
+less than $1/4$. These pairs form an open neighborhood of the diagonal.
+With primes denoting evaluation at $d'$, put
+\begin{equation}\label{eq:increment}
+ C(d,d')=(\epsilon'-\epsilon)\vartheta
+           +\big[(\epsilon'-\chi')\turn(\vartheta,\vartheta')\big]
+                   \in\T .
+\end{equation}
+It is zero on the two polar cases and on the diagonal. When both
+azimuths are defined and close, the same expression is
+\begin{equation}\label{eq:correct}
+       \epsilon'\vartheta'-\epsilon\vartheta
+         -\big[\chi'\turn(\vartheta,\vartheta')\big].
+\end{equation}
+
+Choose a positive continuous mesh size $\sigma(y)$ such that
+$\abs{v-v'}\le\sigma(y)$ implies that $F(v,y),F(v',y)$ are a good
+pair. Use the distance construction above, projecting the closed
+bad condition $\abs{v-v'}\le r$ and failure of goodness along the
+compact square $I^2$. We will cap $\sigma$ by one more constant
+below. Write $v_i=\min(1,i\sigma(y))$, $d_i=F(v_i,y)$ and set
+\begin{equation}\label{eq:transgression}
+              \Phi(y)=\sum_{i=0}^{m-1} C(d_i,d_{i+1}),
+                       \qquad m\sigma(y)\ge1 .
+\end{equation}
+Increasing $m$ adds only diagonal terms.
+
+Although the hemisphere indicator jumps, $\Phi$ is continuous. Fix
+$y_0$ and use one $m$ with $m\sigma>1$ nearby. At node $i$ put
+\[
+ B_i(y)=\big(\epsilon(d_i(y))-\epsilon(d_i(y_0))\big)
+                       \vartheta(d_i(y)).
+\]
+Each $C(d_i,d_{i+1})-B_{i+1}+B_i$ is continuous at $y_0$. On a
+strict polar pair it vanishes locally. In the other case
+\eqref{eq:correct} replaces both indicators by their fixed values
+at $y_0$. Since $B_0=B_m=0$ by the fixed ends, summation proves
+continuity. Extend $\Phi$ by zero on the trace, and define
+\begin{equation}\label{eq:link}
+                           L=-\Phi^*\car .
+\end{equation}
+The trace is compact. Thus $L$ is locally additive off it and has zero
+diagonal everywhere.
+
+
+\subsection{The two initial readings}
+
+\begin{proof}[Completion of the proof of \propref{prop:trace}]
+The longitude $B\ell$ contracts in the initial complement. Normalize
+the vectors $((1-a)E(v),4)$ in $\C^2$, $0\le a\le1$. For $a<1$ the
+tube radius is $4/(1-a)$, and the endpoint is outside the chart.
+This gives reading zero.
+
+Move the meridian along the boundary torus to angle $1/2$. In
+stereographic coordinates its points are
+\[
+                 X=(0,R E(t)),\qquad
+                 R=\frac4{\sqrt{17}+1}<1,\quad t\in\T.
+\]
+The functions $e,c_e,b_e$ are now independent of $t$. On these
+observers the direction path \eqref{eq:capped} has the form
+\begin{equation}\label{eq:merfamily}
+           \big(h(v),A(v)-b_e(v)R E(t)\big),\qquad
+                 (h(v),A(v))=D(0,c_e(v)).
+\end{equation}
+Write $\epsilon(v)=\mathbf 1_{\{h(v)\ge0\}}$ and introduce
+\[
+ J(v)=
+ \begin{cases}
+  0&0\le v\le1/4,\\
+  \epsilon(v)-1&1/4<v<3/4,\\
+  -1&3/4\le v\le1 .
+ \end{cases}
+\]
+We have $h(1/4)>0$ and $h(3/4)<0$ by \eqref{eq:initial}.
+If $h(v)=0$, the initial tube angle is $0$ or $1/2$. For
+$1/4<v<3/4$ only $1/2$ is possible, $b_e=1$, and $|A(v)|<R$.
+Indeed the stereographic length at angle $1/2$ is
+$r/(\sqrt{1+r^2}+1)$ for tube radius $r\le7/2<4$. Outside that
+interval only angle $0$ is possible, since $c_e(v)$ lies in the
+first or last quarter. The first real sphere coordinate is then
+positive, giving $|A(v)|>1>R$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.30cm,y=1.30cm,>=Stealth,font=\small]
+ \begin{scope}[shift={(-2.32,0)}]
+  \draw[faint,thin] (-1.27,0)--(1.99,0) (0,-1.12)--(0,1.42);
+  \coordinate (A) at (.48,.21);
+  \draw[ink,thick,fill=ink!4] (A) circle [radius=1.01];
+  \draw[ink,thick,->] ($(A)+(112:1.01)$) arc(112:152:1.01);
+  \draw[ink,thick,->] ($(A)+(290:1.01)$) arc(290:330:1.01);
+  \draw[accent,semithick] (A)--($(A)+(50:1.01)$);
+  \node[accent] at ($(A)+(.14,.51)$) {$R$};
+  \fill (0,0) circle(1.2pt) node[below left=-1pt] {$0$};
+  \fill[accent] (A) circle(1.25pt) node[below right=-2pt] {$A$};
+  \node at (.38,-1.43) {$|A|<R,\quad b_e=1$};
+ \end{scope}
+ \begin{scope}[shift={(1.37,0)}]
+  \draw[faint,thin] (-.48,0)--(2.80,0) (0,-1.12)--(0,1.42);
+  \coordinate (B) at (1.45,.21);
+  \draw[ink,thick,fill=ink!4] (B) circle [radius=.76];
+  \draw[ink,thick,->] ($(B)+(112:.76)$) arc(112:152:.76);
+  \draw[ink,thick,->] ($(B)+(290:.76)$) arc(290:330:.76);
+  \draw[accent,semithick] (B)--($(B)+(52:.76)$);
+  \node[accent] at ($(B)+(-.10,.36)$) {$b_e R$};
+  \fill (0,0) circle(1.2pt) node[below left=-1pt] {$0$};
+  \fill[accent] (B) circle(1.25pt) node[below right=-2pt] {$A$};
+  \node at (1.03,-1.43) {$|A|>R,\quad 0\le b_e\le1$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The complex coordinate in \eqref{eq:merfamily} as the
+meridian parameter $t$ runs once around $\T$. Near a zero of the
+height, the winding is one in the middle interval and zero in the
+two end intervals.}\label{fig:meridian}
+\end{figure}
+
+These strict inequalities give an open cover of $I$ by intervals
+of the following three kinds. Near a nonzero height, $\epsilon$ and
+$J$ are constant, including near the two quarter points. Near a middle
+zero we have $b_e=1$, $|A|<R$ and $J=\epsilon-1$. Near an outer zero
+we have $|A|>R$ and $J$ is constant. Cap the mesh function $\sigma$
+on all of $Y$ by a positive constant smaller than both a Lebesgue
+number of this cover and the minimum of the original $\sigma$ on
+the compact observer meridian. Then all $v_i$ on the meridian are
+independent of $t$ and consecutive nodes lie in a common interval
+of the cover. We use this choice in \eqref{eq:transgression} from
+the outset.
+
+With $\Delta$ denoting the change from node $i$ to node $i+1$, we
+claim that on this meridian
+\begin{equation}\label{eq:edge-degree}
+           C(d_i,d_{i+1})=(\Delta J)t+[g_i(t)]
+\end{equation}
+for a continuous real function $g_i$ on $\T$. The real correction
+inside the brackets in \eqref{eq:increment} is continuous along this
+family. The two indicators at the fixed nodes are independent of $t$,
+and on a strict polar pair the correction vanishes locally. It remains
+to examine $(\Delta\epsilon)\vartheta(d_i)$. On the first kind of
+interval both differences vanish. On the second, $\Delta J=\Delta
+\epsilon$ and
+\[
+      A-R E(t)=-E(t)\big(R-A\overline{E(t)}\big).
+\]
+The parenthesis has positive real part, so its argument has a
+continuous real lift. Thus the azimuth is $t$ plus a real lift modulo
+one. On the third kind $\Delta J=0$ and the factorization
+$A(1-b_e R E(t)/A)$ gives a real lift of the entire azimuth, by the
+same half-plane argument. This proves \eqref{eq:edge-degree}.
+
+The sum of the integer coefficients is $J(1)-J(0)=-1$. Hence
+$\Phi$ on the meridian is $-t+[g(t)]$ with $g:\T\to\R$ continuous.
+It has degree $-1$. The sign in \eqref{eq:link} gives the meridional
+reading $+1$, proving the proposition.
+\end{proof}
+
+
+\section{A periodic winding-one pattern}\label{sec:geometry}
+
+We now construct the lower bound in \eqref{eq:on-intro}. The idea is
+to put a class inside a shell between two solid tori, detect it by a
+compact set in that shell, and pass the same normalized integer readings
+to the next torus. The multiplier is chosen so that four affine edge
+relations at two crossings are compatible.
+
+\begin{definition}\label{def:detector}
+Let $S$ be an open subset disjoint from the deleted set of a transport
+$T$. A class is \emph{detected in $S$} if it has a bounded representative
+$b$ with the following properties.
+\begin{enumerate}
+\item Near each diagonal triple over $S$, $d_Tb$ is identically zero.
+Near each diagonal pair over $S^c$, $b$ is identically zero.
+\item On some compact $Q\subset S$, the centered equation
+\eqref{eq:center} has no solution for $b$.
+\end{enumerate}
+\end{definition}
+The conditions make sense also on a noncompact ambient tube, where
+we just speak of a detecting cochain. In a compact space they imply
+that the class is defined and nonzero. Classes detected in finitely
+many pairwise disjoint open sets are independent. Indeed, restrict a
+potential for a linear combination to the compact test set of any
+one coefficient. The other cochains vanish locally there. A nonzero
+coefficient would give a solution after division. These properties
+are preserved by bounded gauges on $S$ and by carrying the cochain
+through an open embedding when $\overline S$ is compact. For the latter
+operation extend by zero outside the image. For the gauge operation
+multiply by $g(x)$ on the first entry and use \eqref{eq:gauge}.
+
+\begin{proposition}[One pattern]\label{prop:pattern}
+There is $\beta\in F^\times$, $\norm{\beta}=2^{-8}$, such that for
+each integer $N>12$ there are an open embedding $P:\tube\to\tube$
+and an integer cocycle $J_N$ off the core $P(\T\times\{0\})$ with
+the following properties.
+\begin{enumerate}
+\item $P(0,0)=(0,0)$, $P(\tube)\subset V_{7/2}$, and
+$d(\alpha P(x),\alpha x)\le3/N$ everywhere.
+\item Both $J_N$ and $P^*J_N$ are normalized.
+\item The transport $\alpha^*W_{\beta^N}\,u^{J_N}$ has a detecting
+cochain in $S=V_4\setminus P(\drum4)$.
+\end{enumerate}
+\end{proposition}
+
+The proof occupies the rest of this section and the next two sections.
+We first describe the core and a tube around it, leaving a possible
+integer change of framing until the cocycle has been computed.
+
+\subsection{The core and its test set}
+
+Use coordinates $([s],y+iz)$ and write $x=Ns$ on the cover, so that
+$x$ is periodic modulo $N$ in the tube. In $(x,y,z)$-space join the
+following consecutive vertices by straight segments,
+\begin{equation}\label{eq:polygon}
+\begin{aligned}
+ &(0,-3,0),\quad (0,-3,1),\quad (3/2,-1,1),\quad (3/2,-1,-1),\\
+ &(-1/2,1,-1),\quad(-1/2,1,1),\quad (1,3,1),\quad(1,3,0),\quad(1,-3,0).
+\end{aligned}
+\end{equation}
+Repeat by integral translation in $x$. Give the eight edges equal
+parameter lengths $1/8$ and denote the lift by $(X(a),Y(a))$ with
+$Y(a)\in\R^2$ and $a=0$ at the first vertex. Then
+\[
+                 X(a+1)=X(a)+1,\qquad Y(a+1)=Y(a).
+\]
+The image modulo $N$ is a single circle $\mathcal K_N$. Indeed,
+the only nonadjacent coincidences in the projection within a period
+occur at $(y,z)=(\pm1,0)$. The long horizontal segment has height
+$1$ and the two verticals have heights $3/2$ and $-1/2$. Their
+differences are nonintegral, even after translating the periods.
+Away from these crossings equality in projection determines the
+edge fraction modulo one period, allowing for common endpoints.
+Equality of height modulo $N$ then forces a period difference in
+$N\Z$. The core winds once in $\tube$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.51cm,y=1.33cm,>=Stealth,font=\small]
+ \fill[ink!7] (-3,0) rectangle (-1,1);
+ \fill[ink!7] (1,0) rectangle (3,1);
+ \fill[accent!9] (-1,-1) rectangle (1,0);
+ \foreach \i in {-3,-1,0,1,3}{
+   \draw[faint,thin] (\i,-1.49)--(\i,1.52);
+   \node[below] at (\i,-1.49) {$\i$};
+ }
+ \foreach \j in {-1,0,1}{
+   \draw[faint,thin] (-3.95,\j)--(3.9,\j);
+   \node[left] at (-3.95,\j) {$\j$};
+ }
+ \foreach \x/\lab in {-3.5/W,-2/L,-.5/M,.5/N,2/R,3.5/E}
+   {\node[above] at (\x,1.5) {$\mathsf{\lab}$};}
+ \foreach \z/\lab in {-1.28/D,-.5/B,.5/A,1.28/U}
+   {\node[right] at (3.92,\z) {$\mathsf{\lab}$};}
+ \node at (-4.1,1.63) {$z$};
+ \node at (3.94,-1.66) {$y$};
+ \draw[accent,dashed,line width=.83pt] (0,0)--(0,1.52);
+ \node[ink] at (-1.87,.5) {$-1$};
+ \node[ink] at (2,.5) {$-1$};
+ \node[accent] at (-.5,-.5) {$+1$};
+ \node[accent] at (.5,-.5) {$+1$};
+ \draw[ink,very thick,line join=round] (-3,0)--(-3,1)--(-1,1)--(-1,-1)--(1,-1)--(1,1)--(3,1)--(3,0)--(-3,0);
+ \draw[ink,very thick,preaction={draw=white,line width=4.6pt}] (-1,.17)--(-1,-.17);
+ \draw[ink,very thick,preaction={draw=white,line width=4.6pt}] (1.19,0)--(.81,0);
+ \foreach \x/\z/\rot in {-2/1/0, 0.33/-1/0, 2/1/0, -2/0/180,-1/-.58/-90,1/.48/90}{
+    \draw[ink,line width=1.1pt,-{Stealth[length=5.4pt,width=4.8pt]}]
+     (\x,\z)--++(\rot:.15);
+ }
+ \draw[accent,thick,preaction={draw=white,line width=3.4pt}] (-3.5,.5)--(-2.5,.5);
+ \foreach \x in {-3.5,-2.5}{\fill[accent] (\x,.5) circle(2.3pt);}
+ \node[above,accent,font=\footnotesize] at (-3.5,.58) {$Q_-$};
+ \node[above,accent,font=\footnotesize] at (-2.5,.58) {$Q_+$};
+\end{tikzpicture}
+\caption{One period projected to the $yz$-plane. The overpasses
+use the actual heights of the period in \eqref{eq:polygon}. The
+dots are projections of two longitudinal circles. Their bridge
+crosses the left edge at height $1/2$ while that edge has height $0$.
+The numbers give the nonzero cell indices used in
+\secref{sec:walls}. The dashed ray carries an extra linear jump.}
+\label{fig:grid}
+\end{figure}
+
+For the compact test set take two longitudinal circles and one bridge,
+\begin{align}
+ Q_-&=\T\times\{-7/2+i/2\},\qquad
+ Q_+=\T\times\{-5/2+i/2\},\notag\\
+ Q_N&=Q_-\cup Q_+\cup
+       \{([1/(2N)],y+i/2)\mid -7/2\le y\le-5/2\}.\label{eq:sample}
+\end{align}
+It lies in $V_4$ and misses the core. The only possible intersection
+of the bridge with the projected strand is at $y=-3$, and the heights
+there differ by a half-integer.
+
+\subsection{Transverse coordinates at the corners}
+
+Write $V_i$ for the planar vertices, $d_i$ for the planar unit
+directions, $l_i$ for the planar lengths, and $n_i$ for the clockwise
+quarter-turn of $d_i$, with indices modulo eight. Interpolate
+$m_i=n_{i-1}+n_i$ linearly along the projected edges to give a periodic
+vector $m(a)$. For $a=Ns-1/16$ and small real $v,w$ use the map
+\begin{equation}\label{eq:miter}
+ ([s],v,w)\longmapsto
+         \left(\left[\frac{X(a)+v}{N}\right],\,Y(a)+wm(a)\right).
+\end{equation}
+The shift puts $s=0$ at the midpoint of the preceding long edge,
+with $X=0$, $Y=0$. The formula descends under $s\mapsto s+1$.
+For $|v|,|w|<1/16$ the transverse radius is at most
+$\sqrt{10}+2|w|<7/2$. The vertex values give
+$|X(a)-a|\le2$ by linear interpolation, so the angular error is
+less than $3/N$.
+
+Here are local inverse formulas verifying that \eqref{eq:miter}
+is an open embedding on a sufficiently small disk bundle.
+For planar output $Z$ on edge $i$ let
+$A_i=\langle m_i,d_i\rangle$ and $B_i=\langle m_{i+1},d_i\rangle$.
+Both are $\pm1$. The transverse variable and the edge fraction
+$\tau$ are
+\begin{equation}\label{eq:inverse}
+ w_i=\langle Z-V_i,n_i\rangle,\qquad
+ q_i=\langle Z-V_i,d_i\rangle,\qquad
+ \tau=\frac{q_i-A_i w_i}{l_i+(B_i-A_i)w_i}.
+\end{equation}
+The denominator is positive when $|w_i|<1/4$. This recovers $a$
+locally, hence $s$ and then $v$ by a local lift of the output angle.
+At vertex $i$ write $d_i=\sigma n_{i-1}$ with $\sigma=\pm1$. Then
+$n_i=-\sigma d_{i-1}$, $A_i=\sigma$, $B_{i-1}=-\sigma$, and
+\[
+        q_i-A_iw_i=q_{i-1}-l_{i-1}-B_{i-1}w_{i-1}.
+\]
+Use the outgoing formula on the nonnegative side and the incoming
+one on the nonpositive side. At zero they give the same vertex and
+the same transverse variable. In a small neighborhood the opposite
+endpoints are excluded, so these formulas paste to a two-sided
+continuous local inverse.
+
+If global injectivity failed for disks of arbitrarily small radius,
+a sequence of colliding pairs would limit, after passage to a
+subsequence, to a pair on the core. Core injectivity makes these
+limits equal, contradicting local injectivity. Compactness also
+allows the disks to be chosen disjoint from $Q_N$. Choose such a
+radius $0<\zeta<1/16$ and substitute
+\begin{equation}\label{eq:disk}
+                      v+iw=\frac{\zeta z}{1+|z|},\qquad z\in\C ,
+\end{equation}
+a homeomorphism onto the open $\zeta$-disk. Denote the resulting
+embedding by $P_0$. Its image avoids $Q_N$ and it satisfies
+\propref{prop:pattern}(i).
+
+
+\section{Affine gluing at the two crossings}\label{sec:walls}
+
+We give the full tables for the transport. They will produce two
+objects at once, an integer cocycle $J_N$ and a closed edge $b_N$
+for its twist. We keep the integer exponent in every calculation.
+
+\subsection{The coefficients}
+
+A jump $(n,c)\in\Z\times F$ stands for $z\mapsto u^n z+c$. The product
+is composition, so
+\begin{equation}\label{eq:jump}
+ (n,c)(m,d)=(n+m,c+u^n d),\qquad
+ (n,c)^{-1}=(-n,-u^{-n}c).
+\end{equation}
+Write $U=(1,0)$ for the linear jump and $1=(0,0)$ for the identity
+in this section. The polynomial required by the crossings is
+\begin{equation}\label{eq:poly}
+ p_u(z)=-(u-1)^2+(2u^2-3u+2)z-(u-1)^2z^2 .
+\end{equation}
+With $c=(u-1)^2$ and $b=u+2c$, we have
+$\norm{c}=2^{-8}$ and $\norm{b}=1$. The function
+$z\mapsto c/(b-cz)$ maps the closed ball $\norm{z}\le2^{-8}$
+into itself and contracts distances by $2^{-16}$. Its fixed point
+$\beta$ satisfies $p_u(\beta)=0$ and $\norm{\beta}=2^{-8}$.
+
+For $A=u+\beta-1$ and $B=u+\beta-u\beta$ define four translations
+\begin{equation}\label{eq:colors}
+\begin{aligned}
+ c_L&=u\beta(1-u\beta),       & c_T&=-(u-\beta)A,\\
+ c_R&=u\beta(A-u\beta B),    & c_B&=-u\beta(u-\beta)B .
+\end{aligned}
+\end{equation}
+In particular $c_L\ne0$ since $\norm{u\beta}<1$. Set
+\[
+ J_L(n)=(n,\beta^n c_L),\quad J_R(n)=(n,\beta^n c_R),\quad
+ J_T(n)=(-n,\beta^n c_T),\quad J_B(n)=(-n,\beta^n c_B).
+\]
+
+\subsection{The grid and square identities}
+
+Divide the $y$-axis at $-3,-1,0,1,3$ into columns
+$\mathsf W,\mathsf L,\mathsf M,\mathsf N,\mathsf R,\mathsf E$.
+Divide the $z$-axis at $-1,0,1$ into rows
+$\mathsf D,\mathsf B,\mathsf A,\mathsf U$ from bottom to top.
+On a dividing line choose the cell to the right or above.
+We also speak of all cells \emph{incident} to a point, using their
+closures. The index $i(C)$ of a cell is $-1$ on
+$\mathsf{LA},\mathsf{RA}$, $+1$ on $\mathsf{MB},\mathsf{NB}$,
+and zero elsewhere, as in Figure~\ref{fig:grid}.
+
+At a lifted point $(x,y,z)$ abbreviate
+\[
+ n=\fl{x},\quad a=\fl{x-3/2},\quad b=\fl{x+1/2},\qquad
+ n_j=\fl{x-h_j(y)}\quad (j=L,B,R),
+\]
+where the three sloping height functions in \eqref{eq:polygon} are
+\[
+ h_L(y)=\tfrac34(y+3),\qquad h_B(y)=\tfrac12-y,\qquad
+ h_R(y)=\tfrac34(y-1)-\tfrac12 .
+\]
+Across each vertical wall, the horizontal jump transports from right to left.
+\begin{equation}\label{eq:walls}
+\renewcommand{\arraystretch}{1.17}
+\begin{array}{c@{\hskip 1.2em}ccccc}
+\toprule
+ & -3 & -1 & 0 & 1 & 3\\
+\midrule
+\mathsf U &1&1&U^{-1}&1&1\\
+\mathsf A &J_L(n)&J_L(a)^{-1}&U^{-1}&J_R(b)&J_R(n-1)^{-1}\\
+\mathsf B &1&J_B(a)&1&J_B(b)^{-1}&1\\
+\mathsf D &1&1&1&1&1\\
+\bottomrule
+\end{array}
+\end{equation}
+\smallskip
+Across each horizontal wall, the vertical jump transports from top to bottom.
+\begin{equation}\label{eq:levels}
+\renewcommand{\arraystretch}{1.17}
+\begin{array}{c@{\hskip 1.6em}ccc}
+\toprule
+ &-1&0&1\\
+\midrule
+\mathsf W,\mathsf E &1&1&1\\
+\mathsf L &1&J_L(n)&J_L(n_L)^{-1}\\
+\mathsf M &J_B(n_B)&J_T(n)^{-1}&1\\
+\mathsf N &J_B(n_B)&(U J_T(n))^{-1}&1\\
+\mathsf R &1&J_R(n-1)&J_R(n_R)^{-1}\\
+\bottomrule
+\end{array}
+\end{equation}
+
+At a vertex, denote the horizontal jumps below and above by $H_-,H_+$
+and the vertical ones left and right by $V_-,V_+$. We need
+\begin{equation}\label{eq:grid-square}
+                         H_- V_+=V_-H_+ .
+\end{equation}
+At ordinary corners the heights on the two incoming walls agree by
+\eqref{eq:polygon}, so the factors agree or cancel. At $(0,0)$ the
+identity is $(U J_T(n))^{-1}=J_T(n)^{-1}U^{-1}$. The two crossings
+$(-1,0)$ and $(1,0)$ give, respectively,
+\begin{align*}
+ J_B(a)J_T(n)^{-1}&=J_L(n)J_L(a)^{-1},\\
+ J_B(b)^{-1}J_R(n-1)&=(U J_T(n))^{-1}J_R(b).
+\end{align*}
+The exponents agree on both sides. Applying \eqref{eq:jump} to the
+translations and cancelling common nonzero factors gives exactly
+\begin{align}
+ (\beta^d-u^d)c_L &= c_T-u^d\beta^d c_B
+                   &&(d=a-n\in\{-2,-1\}),\label{eq:leftmatch}\\
+ (\beta^{-1}-u^{-1-d}\beta^d)c_R
+       &=\beta^d c_B-u^{-d}c_T
+                   &&(d=b-n\in\{0,1\}).\label{eq:rightmatch}
+\end{align}
+For example, the translations in the first square are
+$\beta^a c_B-u^{n-a}\beta^n c_T$ and
+$\beta^n c_L-u^{n-a}\beta^a c_L$.
+Substitution of \eqref{eq:colors} makes both cases of
+\eqref{eq:leftmatch} and the case $d=0$ of \eqref{eq:rightmatch}
+identities. For $d=1$, $u$ times the left side minus $u$ times the
+right side is
+\begin{align*}
+ &(u^2-\beta^2)(A-u\beta B)
+       +u^2\beta^2(u-\beta)B-(u-\beta)A\\
+ &\hspace{5em}=-(u-\beta)(1-u\beta)p_u(\beta)=0 .
+\end{align*}
+This explains the choice of polynomial. In particular the relations
+hold at every lift of a crossing.
+
+\subsection{Descent and the closed edge}
+
+Let $M_p(C,D)$ be the jump from cell $D$ to cell $C$ at a point
+$p=(x,y,z)$ of the cover. Use the product of horizontal jumps in
+the row of $C$ and vertical jumps in the column of $D$, in that
+order in the product. Reverse traversals use inverse jumps. At a
+point incident to $C,D,E$, \eqref{eq:grid-square} gives
+\begin{equation}\label{eq:incident}
+                  M_p(C,D)M_p(D,E)=M_p(C,E).
+\end{equation}
+Indeed at most two adjacent columns and two adjacent rows are
+involved, so one square interchange followed by cancellation suffices.
+Off the lifted core all jumps between cells incident to $p$ are
+constant as the evaluation point varies near $p$. A floor affecting
+one of these jumps can change only at $x=h(y)+j$, $j\in\Z$, on
+the corresponding projected edge, which is exactly a lifted strand.
+This also covers constant heights. Nearby points belong only to cells
+incident to $p$.
+
+Let $S_a$ denote the linear map $z\mapsto az$ on $F$. Raising $x$
+by an integer $j$ changes the jumps by
+\begin{equation}\label{eq:shift}
+ M_{p+(j,0,0)}(C,D)=
+ S_{\beta^j u^{j i(C)}}\ M_p(C,D)\
+ S_{\beta^j u^{j i(D)}}^{-1}.
+\end{equation}
+For example, the map $J_L(n)$ from index $-1$ to index zero
+acquires slope $u^{n+j}$ and translation $\beta^{n+j}c_L$.
+For $J_B(n)$ from $+1$ to zero the slope becomes $u^{-n-j}$.
+The same checks work for $J_R,J_T$ and the linear cut. Inverses
+and products preserve the formula.
+
+Take $\lambda=\beta^N$. For a tube point $p=([s],y+iz)$ let
+$C_p$ be its cell, $\widetilde p=(Ns,y,z)$ and
+\[
+        D_s(p)=w_\lambda(s)u^{\,i(C_p)\fl{Ns}}.
+\]
+For a nearby pair $p,q$ with compatible lifts $s,t$ define the
+affine map
+\begin{equation}\label{eq:affine}
+ \mathcal M(p,q)=S_{D_s(p)}^{-1}\, M_{\widetilde p}(C_p,C_q)\,
+                  S_{D_t(q)} .
+\end{equation}
+Replacing $s,t$ by $s+j,t+j$ raises the height by $Nj$.
+Equation~\eqref{eq:shift} and the deck formula for $w_\lambda$ show
+that the two changes cancel. One can define the edge on all pairs
+by taking $s=\ph(\alpha p)$, $t=s+\turn(\alpha p,\alpha q)$ in
+\eqref{eq:affine}. Only the germ will be used.
+
+Let $m(C_p,C_q)$ be the integer exponent of the middle jump
+evaluated at $\widetilde p$. Define
+\begin{align}
+ J_N(p,q)&=m(C_p,C_q)-i(C_p)\fl{Ns}+i(C_q)\fl{Nt},
+                   \label{eq:integer}\\
+ b_N(p,q)&=\frac{\text{translation of }M_{\widetilde p}(C_p,C_q)}
+                       {D_s(p)} .\label{eq:offset}
+\end{align}
+On sufficiently short edges the slope of $\mathcal M$ is exactly
+$T_N=\alpha^*W_{\beta^N}\,u^{J_N}$. Near each point off $\mathcal K_N$
+use simultaneous lifts. Local constancy for the incident cells lets
+us evaluate all middle jumps at the common center. Thus
+\eqref{eq:incident} cancels the middle factors in a product, and
+the intervening $D$-factors telescope. It follows that locally
+\begin{align}
+  J_N(p,q)+J_N(q,r)&=J_N(p,r),\notag\\
+  b_N(p,q)+T_N(p,q)b_N(q,r)&=b_N(p,r).\label{eq:affclosed}
+\end{align}
+In the first equation we take integer exponents using
+\eqref{eq:integer}. Both edges vanish on the diagonal. The edge
+$b_N$ is bounded near every diagonal pair off the core, since the
+incident jumps form a finite list there and the lifted weights and
+their inverses are bounded on bounded intervals.
+
+
+\section{Detection and iteration of the pattern}\label{sec:layers}
+
+\subsection{The two boundary tori}
+
+Outside the projection rectangle $[-3,3]\times[-1,1]$ the translation
+$b_N$ is locally zero. The only possible nonidentity jump is
+$U^{-1}$ on the upper cut. More precisely, in $z>1$ the integer
+edge on nearby pairs is $\kappa(q)-\kappa(p)$, with
+$\kappa=0$ for $y<0$ and $\kappa=-1$ for $y\ge0$.
+Below the rectangle and on its two outer sides it is locally zero.
+The outer longitude is on the right and reads zero. The positive
+meridian crosses the upper cut from right to left, so its reading
+is $+1$. Explicitly, on the parameter interval $[0,1]$ the function
+$\mathbf 1_{\{t>1/4\}}$ has successive differences equal to the
+integer edge along all sufficiently short meridian subarcs.
+This proves normalization of $J_N$.
+
+Next move the inner meridian on $P_0(\bd\drum4)$ to domain angle
+$1/(8N)$. This puts $a=1/16$ in \eqref{eq:miter}, halfway up the
+first edge, where $X=0$, $Y=(-3,1/2)$ and $m=(1,0)$.
+By \eqref{eq:disk} the loop is
+\[
+       \big([v/N],-3+w+i/2\big),\qquad
+                   v+iw=(4\zeta/5) E(t).
+\]
+There are two cells, with index $i_p=0$ for $w<0$ and $i_p=-1$
+otherwise. Put $n_p=\fl v$. The exponent of the middle jump in
+\eqref{eq:affine} is $n_p(i_p-i_q)$, by the first wall in row
+$\mathsf A$ of \eqref{eq:walls}. Equation~\eqref{eq:integer}
+therefore gives
+\[
+                       J_N(p,q)=i_q(n_q-n_p).
+\]
+As $t$ passes $1/4$, the floor drops from $0$ to $-1$ while
+$i_q=-1$. At $3/4$ it rises again while $i_q=0$. At $w=0$ the
+floor is locally constant. The reading is again $+1$.
+
+Let $a_0=\readL{P_0^*J_N}{\ell}$ and put
+\begin{equation}\label{eq:framing}
+                 P(s,z)=P_0(s,E(-a_0 s)z).
+\end{equation}
+This preserves the core, the disk images, the angular estimate and
+the marked point. On the boundary it sends the new longitude to a
+loop of winding numbers $(1,-a_0)$ in the old coordinates. Its
+reading is $a_0-a_0=0$, while the meridian is unchanged. This proves
+\propref{prop:pattern}(ii).
+
+\subsection{The obstruction on the two circles and bridge}
+
+Suppose \eqref{eq:center} has a solution $a$ on $Q_N$ for $T_N,b_N$.
+On either longitudinal circle in \eqref{eq:sample} the cell is
+fixed. For nearby lifted parameters $s,t$ the middle jump in
+\eqref{eq:affine} is the identity, so
+\[
+ b_N(p_s,p_t)=0,\qquad
+                 T_N(p_s,p_t)=D_t(p_t)/D_s(p_s).
+\]
+Consequently the function $s\mapsto D_s(p_s)a(p_s)$ on $\R$ is
+continuous. Indeed, multiply the centered equation at $p_t$ by
+$D_s(p_s)$, which is locally bounded. The product is constant by
+total disconnectedness. Increasing $s$ by one multiplies it by
+$\beta^N u^{Ni(C)}$, of norm $2^{-8N}<1$. Thus it is zero, and
+$a$ vanishes on both circles.
+
+Along each part of the bridge in a fixed cell the weight is constant,
+so the same argument makes $a$ constant. Each part meets its
+respective circle, hence $a$ vanishes on the entire bridge, including
+$y=-3$ in the right cell. Fix $q$ at that crossing and approach it
+from the left by $p$. The height $x=1/2$ gives $n=0$.
+By \eqref{eq:walls} and \eqref{eq:offset} the edge $b_N(p,q)$
+is the fixed nonzero value $c_L/w_{\beta^N}(1/(2N))$. This
+contradicts \eqref{eq:center}. The compact test set detects the
+edge even modulo negligible errors.
+
+\subsection{Making the cochain vanish at both boundaries}
+
+Put $S=V_4\setminus P(\drum4)$. The closure of $S$ is compact and
+misses $\mathcal K_N$. We already have $b_N=0$ locally at the outer
+boundary. We show that on a collar of the inner boundary there is
+a bounded function $a$ with $b_N=d_{T_N}a$ on sufficiently short
+local edges.
+
+By \eqref{eq:affclosed} the maps
+\[
+                         z\longmapsto T_N(p,q)z-b_N(p,q)
+\]
+form a locally flat affine transport. A parallel section for this
+choice of sign is a potential. Take a compact product collar
+$P(\T\times\{z\mid 4-\epsilon\le |z|\le4+\epsilon\})$ with
+$0<\epsilon<1$, disjoint from $Q_N$. Through each collar point
+take the longitude obtained by advancing the first input of $P$
+by one turn with the disk coordinate fixed. Its output angle has
+degree one since $3/N<1/4$. The slope of its holonomy is
+$\beta^N u^j$ for some integer $j$, by the deck identity
+\eqref{eq:weight}. Its norm is $2^{-8N}<1$. Each affine holonomy
+therefore has a unique fixed point. Define $a(p)$ to be that point.
+
+For nearby $p,q$ in the collar, join them inside a small flat
+neighborhood, using a path in the collar. Moving the longitude along
+this path conjugates its holonomy by the short affine transport.
+Uniqueness of the fixed point gives
+$a(p)=T_N(p,q)a(q)-b_N(p,q)$. This also gives local boundedness of
+$a$, using boundedness of $T_N$ and the local bounds for $b_N$.
+Compactness yields a common bound.
+
+Keep $a$ on a thinner collar, set it to zero elsewhere, and call
+the result $a'$. This discontinuous cutoff is allowed. On $S$ use
+$b_N-d_{T_N}a'$ and extend it by zero on pairs with an entry outside
+$S$. Near each boundary the expression before extension already
+vanishes on short edges. In the interior it is closed on small
+triples by flatness. It agrees with $b_N$ near the test set. Finally,
+the local bounds near the compact diagonal over $\overline S$ have
+a finite common bound. Set any values exceeding this bound to zero,
+which leaves all required germs unchanged. This proves
+\propref{prop:pattern}(iii) and completes the construction of the
+pattern.\hfill$\square$
+
+
+\subsection{Matching the trace cocycle to the pattern}
+
+The integer cocycle on a trace generally has no preferred formula
+in a pattern chart. The two outer readings suffice to identify it
+up to gauge.
+
+\begin{lemma}[Filling a torus]\label{lem:fill}
+Let $P$ be the embedding of \propref{prop:pattern}. Let $L$ be
+an integer edge locally additive near every point of
+$\tube\setminus P(V_4)$. If $L$ is normalized on the outer torus,
+then $L-J_N$ is locally an integer coboundary with a single potential
+on $\tube\setminus P(V_4)$. In particular $P^*L$ is normalized.
+\end{lemma}
+
+\begin{proof}
+First let $M$ be any such edge with zero inner meridional reading and
+zero outer longitudinal reading. On a thin product collar of
+$P(\bd\drum4)$, $M$ is locally additive by compactness of the seam.
+Subtract $j$ times the carry of the inner longitudinal coordinate,
+where $j$ is the inner longitude reading of $M$. The difference has
+zero readings on both generators of the collar. It equals
+$k(y)-k(x)$ on local edges for one integer function $k$ there,
+by the path argument of \secref{sec:trace}. Extend $k$ arbitrarily
+to the exterior. The adjusted edge $M+k(x)-k(y)$ now agrees locally
+on the collar with the longitudinal cocycle. Fill the inner tube by
+this latter cocycle, which extends over its core. The formulas agree
+near the seam, so they give a locally additive edge on all of $\tube$.
+For instance one may select the formula by the location of the first
+entry. Its only generating loop, the outer longitude, has reading zero.
+It is thus an integer coboundary on $\tube$, and $M$ was one on the
+exterior.
+
+Apply this fact to $D=L-J_N$. Its two outer readings vanish.
+If $a$ is its inner meridional reading, the edge $D-aJ_N$ has zero
+inner meridional reading and zero outer longitudinal reading. Hence
+it is a coboundary on the exterior. Its outer meridional reading
+is $-a$, so $a=0$. Applying the same fact to $D$ proves the claim,
+including equality of both inner readings.
+\end{proof}
+
+\begin{proposition}[Successive shells]\label{prop:stack}
+Let $D=(U,V,\theta)$, and let $f:\tube\to S^3$ be an open embedding.
+Fix $N>12$, $P=P_N$ as above and an integer $r\ge1$. Write
+$f_j=f\circ P^j$. Suppose $f(\drum4)\subset U$ and
+\[
+ d(\theta f_j(x),\alpha x)<1/4
+             \quad(x\in\drum4,\ 0\le j<r).
+\]
+Let $K\subset f_r(V_4)$ be compact and let $L$ be an integer cocycle
+off $K$ with $f^*L$ normalized. Then
+\[
+      \rk_D(K,L;\beta^N)\ge r,\qquad
+                       f_r^*L\ \text{is normalized}.
+\]
+\end{proposition}
+
+\begin{proof}
+For $0\le j<r$ the set $K$ lies inside $f_{j+1}(V_4)$, so
+$f_j^*L$ is locally additive near every point outside $P(V_4)$.
+Starting with $j=0$, \lemref{lem:fill} passes normalization to
+$f_{j+1}^*L$. It also identifies $f_j^*L$ with $J_N$ up to integer
+coboundary on the open shell $S$. The resulting gauge for $u^{J_N}$
+has unit norm. The angle $\theta f_j$ differs from $\alpha$ by a
+bounded continuous real lift on $S$, so \eqref{eq:framechange}
+supplies the angular gauge. Thus \propref{prop:pattern} gives a
+class for the ambient transport detected in $f_j(S)$. These sets lie
+in $U\setminus K$ and are pairwise disjoint, since every later one
+lies inside $f_{j+1}(V_4)$. Independence follows from
+Definition~\ref{def:detector}.
+\end{proof}
+
+We will also use the disk scaling $\sigma_c(s,z)=(s,cz)$ for
+$0<c\le1$. If $K\subset f\sigma_c(V_4)$, then normalization for
+$f^*L$ passes to $(f\sigma_c)^*L$. Vary the two loop radii from
+$4$ to $4c$ in the complement. This step requires no change of angle.
+
+
+\section{The family of knots and the proof of the theorem}\label{sec:tree}
+
+Choose one chart $D=(U,V,\theta)$ with $V=B(\tube)$,
+$\theta=\alpha B^{-1}$ and $B(\drum4)\subset U$, using the cap
+construction of \secref{sec:angular}. It will serve for all branches.
+At level $n$ we have one open embedding $f:\tube\to S^3$ for each
+binary string of length $n$. Write
+\[
+       V(f)=f(\drum4),\qquad H(f)=f(\drum{7/2}),\qquad
+                \alpha_f=\alpha f^{-1}\ \text{on }V(f).
+\]
+The root is $B$. Put $\rho_0=1/20$ and $\epsilon_n=3\cdot2^{-n}$.
+
+\subsection{Choosing a whole level at once}
+
+The same positive $\rho_n$ is used for all nodes of level $n$.
+Each node fixes the mark, $f(0,0)=(1,0)$, and satisfies
+\begin{align}
+ V(f)\subset U,\qquad
+ d(\theta f(x),\alpha x)&\le\rho_0-\rho_n
+                           &&(x\in\drum4),\label{eq:angular-budget}\\
+ d(\alpha_f x,\alpha_f y)\le2\rho_n
+   &\ \Longrightarrow\ d(x,y)\le\epsilon_n
+                           &&(x,y\in V(f)).\label{eq:thin}
+\end{align}
+These hold at the root since the chordal diameter of $S^3$ is two.
+Assume the level constructed.
+
+\begin{enumerate}
+\item Apply \propref{prop:budget} to each of the finitely many
+parents. Take $m_n\ge1$ at least as large as all their bounds, and
+set $r_n=m_n+n$.
+\item Choose an integer $N_n>12$ so large that $3r_n/N_n\le\rho_n/2$.
+Use the pattern $P=P_{N_n}$ of \propref{prop:pattern} and set
+$\lambda_n=\beta^{N_n}$. Obtain the tolerance $\delta_{\lambda_n}$
+of \propref{prop:budget}.
+\item For each parent $f$, take the two children
+\begin{equation}\label{eq:children}
+       f^{(0)}=f\circ\sigma_c,\qquad
+       f^{(1)}=f\circ P^{r_n}\circ\sigma_c ,
+\end{equation}
+where a single $c$ is chosen so that
+$0<c<\min\{1/2,\rho_n/2,\delta_{\lambda_n}\}$. Set
+$\rho_{n+1}=c$. We choose $c$ sufficiently small also to give
+\eqref{eq:thin} at level $n+1$. Indeed, the finitely many maps
+$g=f$ and $g=f\circ P^{r_n}$ are uniformly continuous on $\drum4$.
+Two points with angular distance at most $2c$ have, after scaling,
+transverse distance at most $8c$. Both bounds tend to zero, so
+$d(g\sigma_c(x),g\sigma_c(y))\le\epsilon_{n+1}$ as required.
+\end{enumerate}
+
+For either child $g$ we have
+\begin{equation}\label{eq:nest}
+ V(g)\subset H(f)\subset f(V_4),\qquad
+ d(\alpha_f x,\alpha_g x)\le\rho_n/2\le\rho_n-\rho_{n+1}
+                       \quad(x\in V(g)).
+\end{equation}
+The inclusions follow from the image bound on $P$ and $4c<2$.
+The angle estimate is the sum of the errors of at most $r_n$
+insertions. This proves \eqref{eq:angular-budget} at the next
+level and keeps the intermediate angles in \propref{prop:stack}
+within $1/4$. All maps preserve the mark. This completes the
+induction. In particular, the common $m_n$ was chosen before
+$N_n$, and smallness of $\delta_{\lambda_n}$ puts no restriction
+on that earlier choice.
+
+\subsection{The intersection is an embedded circle}
+
+Let $A\subseteq\N$. Follow child $1$ at stage $n$ exactly when
+$n\in A$, and write $f_n$ for the successive nodes, $V_n=V(f_n)$
+and $\alpha_n=\alpha_{f_n}$. On the compact intersection
+$K_A=\bigcap_n V_n$ the maps $\alpha_n$ converge uniformly to a
+continuous $\alpha_\infty:K_A\to\T$, since \eqref{eq:nest} gives
+\begin{equation}\label{eq:drift}
+ d(\alpha_n x,\alpha_m x)\le\rho_n-\rho_m
+                    \quad(m\ge n,\ x\in V_m).
+\end{equation}
+In particular $d(\alpha_n x,\alpha_\infty x)\le\rho_n$ on $K_A$.
+
+For surjectivity fix $s\in\T$ and take $x_m=f_m(s,0)$. A converging
+subsequence has limit $x$ in every $V_n$ by nesting and closedness.
+For fixed $n$ apply \eqref{eq:drift} and continuity of $\alpha_n$
+to obtain $d(\alpha_n x,s)\le\rho_n$. Letting $n$ grow gives
+$\alpha_\infty x=s$. For injectivity, two points with the same
+limiting angle have $\alpha_n$-distance at most $2\rho_n$ and
+therefore ambient distance at most $\epsilon_n$ for every $n$ by
+\eqref{eq:thin}. They coincide. Thus $\alpha_\infty$ is a
+homeomorphism by compactness. Its inverse, viewed as a map into
+$S^3$, is our knot $f_A$.
+
+The description gives a uniform estimate for the approximation by
+finite stages. Indeed $f_A(s)$ and $f_n(s,0)$ both belong to $V_n$,
+and their angles there differ by at most $\rho_n$. More generally,
+every $x\in V_n$ has angle $s=\alpha_n x$ within $\rho_n$ of the
+angle of $f_A(s)$ in that tube. Applying \eqref{eq:thin} gives
+\[
+ \sup_{s\in\T}d(f_A(s),f_n(s,0))\le 3\cdot 2^{-n},\qquad
+ \sup_{x\in V_n} d(x,f_A(\alpha_n x))\le 3\cdot 2^{-n}.
+\]
+Uniform limits of embeddings can lose injectivity. Here it is the
+limiting angle on the intersection that provides the inverse.
+
+The common mark has angle zero at every level. Also
+$K_A\subset H(f_n)$ for every $n$ by \eqref{eq:nest}. At the root
+we have
+\[
+ K_A\subset B(\drum{7/2}),\qquad
+       d(\alpha B^{-1} f_A(s),s)\le 1/20 .
+\]
+Thus $D$ fits every $f_A$, and each branch satisfies the initial
+hypothesis \eqref{eq:initial} of \propref{prop:trace}.
+
+\Needspace{25\baselineskip}
+\subsection{The rank gap}
+
+Fix an integer cocycle $L$ off $K_A$. If $B^*L$ is normalized, then
+$f_n^*L$ is normalized for every $n$. Indeed, $K_A$ lies in the
+open tube of the next child, so \propref{prop:stack} and the radial
+homotopy after it pass both readings through \eqref{eq:children}.
+When $n\in A$ the $r_n$ shells at that level alone give
+\begin{equation}\label{eq:active}
+                  \rk_D(K_A,L;\lambda_n)\ge m_n+n .
+\end{equation}
+All these shells use the same multiplier.
+
+When $n\notin A$, the two consecutive angles agree on the child
+tube. Thus for every $s\in\T$,
+\[
+       d(\alpha_n f_A(s),s)=d(\alpha_{n+1}f_A(s),s)
+          \le\rho_{n+1}<\delta_{\lambda_n}.
+\]
+Apply \propref{prop:budget} to the parent $f_n$ and the embedding
+$f_n^{-1}f_A$ into $\drum{7/2}$. We obtain
+\begin{equation}\label{eq:inactive}
+                    \rk_D(K_A,L;\lambda_n)\le m_n
+\end{equation}
+without any normalization assumption on $L$.
+
+\begin{proof}[Proof of \thmref{thm:main}]
+Suppose first that $f_A$ and $f_{A'}$ are joined by a marked
+isotopy. By \propref{prop:trace} choose a single cocycle on its
+trace complement with normalized starting restriction. Apply
+\thmref{thm:comparison} with $D$ at both ends to obtain $C$.
+For $n\in A\setminus A'$ the starting rank is at least $m_n+n$
+by \eqref{eq:active}, and the final rank is at most $m_n$ by
+\eqref{eq:inactive}. If $n>C$, comparison with $k=m_n+1$ gives
+a contradiction. In particular
+\[
+     A\setminus A'\subseteq\{0,\ldots,C\}.
+\]
+This proves \eqref{eq:obstruct}. Reversing the isotopy and choosing
+a cocycle normalized at its new starting end gives a possibly
+different bound on $A'\setminus A$. Hence isotopic branches can
+differ in only finitely many entries.
+
+Choose a bijection $\nu:\N^2\to\N$ and put
+$A(S)=\{\nu(i,j)\mid i\in S,\ j\in\N\}$. If $i\in S\setminus S'$,
+then $A(S)\setminus A(S')$ contains the infinite, hence unbounded,
+set $\{\nu(i,j)\mid j\in\N\}$. The same holds with the two sets
+interchanged. Thus if $S\ne S'$, the two repeated sequences differ
+infinitely often. It follows that
+\[
+      \calP(\N)\longrightarrow\pi_0(\calE_{0,(1,0)}),\qquad
+                            S\longmapsto [f_{A(S)}]
+\]
+is injective, where the domain circle has been identified with $\T$.
+
+Fixed orthogonal transformations of the domain and target spheres
+move the standard marks to any $q,p$ and induce homeomorphisms of
+the corresponding spaces of embeddings. Finally, a continuous
+map $S^1\to S^3$ is determined by its values on a countable dense
+set. There are at most $\mathfrak c^{\aleph_0}=\mathfrak c$ such
+maps, giving the reverse inequality.
+\end{proof}
+
+\begin{remark}
+The construction also makes the parametrized knots depend continuously
+on the binary sequence. If two branches share their first $n$ choices,
+their values at any fixed $s$ lie in a common $V_n$ and both have
+$\alpha_n$-distance at most $\rho_n$ from $s$. Their uniform distance
+is at most $\epsilon_n$. Repetition of coordinates is continuous in the
+product topology. Since a continuous injection of the
+compact space $\{0,1\}^{\N}$ into a Hausdorff space is an embedding,
+the separated family forms a Cantor set in the embedding space.
+\end{remark}
+
+
+\clearpage
+\section*{Formal verification}
+\markboth{Formal verification and references}{}
+\pdfbookmark[1]{Formal verification}{verification}
+
+The marked statement in \thmref{thm:main} is formalized in Lean
+4.36.0 with Mathlib v4.36.0. Its declarations are
+\texttt{Knots.mainStatement} and \texttt{Knots.markedKnotComponents}.
+The spheres in the statement are ordinary unit spheres in real
+Euclidean space. The embedding space is a subtype of the compact-open
+continuous mapping space, and the quotient by paths is Mathlib's
+\texttt{ZerothHomotopy}.
+
+The formal proof works with representatives and the predicate
+\texttt{EdgeRank} for finite independent families. The quotient
+notation in this paper expresses the same tests. The table lists the main
+declarations in the accompanying Lean file, omitting the common
+prefix \texttt{Knots.Germ}.
+\begin{center}
+\small\texttt{RolfsenConjecture.lean}
+\par\medskip
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Lean declarations\\
+\midrule
+Restriction to a slice & \texttt{edgeInjective}, \texttt{edgeSurjective}\\
+Transport along a path & \texttt{shortEdgeComparison}\\
+Changes of chart & \texttt{compareCharts}, \texttt{uniformTraceLoss}\\
+Upper bound in a tube & \texttt{Block.budget}\\
+Initial linking cocycle & \texttt{existsNormalizedTrace}\\
+Crossing equations & \texttt{crossingRoot}, \texttt{Ink.corner}\\
+A class in one shell & \texttt{Ink.detectsShell}, \texttt{Filling.matchLayer}\\
+Nested family & \texttt{TubeLevel.advance}, \texttt{TubeTree.branchExists}\\
+Separation of branches & \texttt{Branch.pathBound}, \texttt{TubeTree.separated}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The axiom report for both final declarations lists propositional
+extensionality, classical choice and quotient soundness. The exported
+proof dependencies have also been checked with Nanoda,
+\texttt{leanchecker-paranoid} and \texttt{lean4lean}.
+
+The notation and some elementary arguments in this exposition differ
+from their formal counterparts. For example, \propref{prop:budget}
+uses a real angular correction, while the formal proof extends a small
+vector displacement and normalizes it. The unmarked consequence in
+Corollary~\ref{cor:unmarked} and the observation about continuous
+dependence above are deductions in this exposition.
+
+\begin{thebibliography}{BKR26}
+\pdfbookmark[1]{References}{references}
+\small
+\bibitem[BKR26]{K3}
+R.~\.Inan\c{c} Baykur, R.~C. Kirby and D. Ruberman (eds.),
+\emph{K3: A New Problem List in Low-Dimensional Topology},
+Mathematical Surveys and Monographs \textbf{295},
+American Mathematical Society, 2026.
+\href{https://math.berkeley.edu/sites/default/files/surv-295-ruberman-watermarked-author-pdf.pdf\#page=74}{Problem~1.81}, proposed by M. Freedman.
+
+\bibitem[Mel24]{Melikhov}
+S.~A. Melikhov, \emph{Is every knot isotopic to the unknot?},
+2024. \href{https://arxiv.org/abs/2406.09365}{arXiv:2406.09365}.
+
+\bibitem[Rol74]{Rolfsen}
+D. Rolfsen, \emph{Some counterexamples in link theory},
+Canad. J. Math. \textbf{26} (1974), no.~4, 978--984.
+\href{https://doi.org/10.4153/CJM-1974-091-6}{doi:10.4153/CJM-1974-091-6}.
+\end{thebibliography}
+\end{document}
